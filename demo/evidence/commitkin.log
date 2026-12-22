@@ -1,0 +1,41 @@
+Commitkin production comparison on a historical demo PR
+https://github.com/commitkin/demo-click-typer/pull/1/checks?check_run_id=158131388099
+https://github.com/commitkin/demo-typer-click/actions/runs/51197361770
+App 2043789    Comparison 01a2a013-4320-798a-881c-ef8019ad9844
+Execution 01a2a013-4341-7c68-b206-fefb9d229f14
+
+Click parent 4271fe283dc9365563aebb369ada8d20eee015a8 -> demo base 5e9f64d4a0a73eb8583768cecfdff414932b6f01
+Click change d8763b93021c416549b5f8b4b5497234619410db -> demo head 814897f0c143e4d37f057293dc120944450827b9
+Proposed merge 5fb54d288265c887d2ef6a553a285d2474a9230c has the same tree as the demo head.
+Click packaging inputs, changelog, license and affected test module were copied from each revision. The diff matches pallets/click#1489.
+Consumer commitkin/demo-typer-click@984cb182d2a5162d9a00f36ed378226ce3c05cb9
+Typer source 55f190efbe85ebd7dd5028f0198441696efa270c, tutorial test module aa718c71d11f179bf608723a2462f9af1905085b from fastapi/typer#1278.
+The original tests did not detect the duplicate usage line. This replay selects only the later regression test.
+The consumer omits its PDM build section and imports Typer from source. The requirements reconstruct a pinned test environment. Click 8.1.8 is replaced by each built wheel.
+Linux x86-64, ghcr.io/astral-sh/uv@sha256:847b5e690018bc6b9d97a0848da65f721b785f1e78d9c7067b8947c7010b2718
+Command  python -m pytest tests/test_tutorial/test_commands/test_index/test_tutorial003.py::test_no_additional_output
+
+Before the comparison, verification 51196860505 stopped at build setup. The available flit-core 4.2.0 did not satisfy Click’s requirement below 4. Pinning flit-core 3.12.0 supplied the required backend. Verification 51197154736 passed.
+The comparison ran once per side. Selected workflow lines below omit timestamps and unrelated setup output.
+
+Processing /work/commitkin-demo-click-typer-5e9f64d
+  Created wheel for click: filename=click-8.2.0.dev0-py3-none-any.whl size=99029 sha256=98a8b2a1fba83b3c370411bb04ae91058566f740e6ca1a2c6b57eda3fdcaabda
+Successfully installed click-8.2.0.dev0
+COMMITKIN_PACKAGE {"installed": "98a8b2a1fba83b3c370411bb04ae91058566f740e6ca1a2c6b57eda3fdcaabda", "artifact": "98a8b2a1fba83b3c370411bb04ae91058566f740e6ca1a2c6b57eda3fdcaabda", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /work/commitkin-demo-typer-click-984cb18
+collected 1 item
+============================== 1 passed in 0.09s ===============================
+
+Processing /work/commitkin-demo-click-typer-5fb54d2
+  Created wheel for click: filename=click-8.2.0.dev0-py3-none-any.whl size=99111 sha256=ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c
+Successfully installed click-8.2.0.dev0
+COMMITKIN_PACKAGE {"installed": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "artifact": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /work/commitkin-demo-typer-click-984cb18
+collected 1 item
+>       assert result.output.count("Usage") == 1
+E       AssertionError: assert 2 == 1
+tests/test_tutorial/test_commands/test_index/test_tutorial003.py:24: AssertionError
+FAILED tests/test_tutorial/test_commands/test_index/test_tutorial003.py::test_no_additional_output - AssertionError: assert 2 == 1
+============================== 1 failed in 0.10s ===============================

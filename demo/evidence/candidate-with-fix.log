@@ -1,0 +1,48 @@
+Local passing control and independent reproductions
+
+Consumer  commitkin/demo-typer-click@984cb182d2a5162d9a00f36ed378226ce3c05cb9
+Producer  commitkin/demo-click-typer
+Parent    5e9f64d4a0a73eb8583768cecfdff414932b6f01
+Change    814897f0c143e4d37f057293dc120944450827b9
+Image     ghcr.io/astral-sh/uv@sha256:847b5e690018bc6b9d97a0848da65f721b785f1e78d9c7067b8947c7010b2718
+Platform  linux/amd64 in Docker on an ARM Mac, network disabled for build and test
+Runner    suite.py from Commitkin 894a9e1dbd85f8d31a5f59e0295fd93ff9744c21
+SHA-256   e2a3385dec8e99f60ae714b547421999ffc6175058add556d62fbcef48809e76
+Python evaluator bytes also verified in the published runner fa4b9d4ef400b6c8627424c8e379d65ce14fb6c0d5d54e83405031f6ec40cb74
+Command   python -m pytest tests/test_tutorial/test_commands/test_index/test_tutorial003.py::test_no_additional_output
+Test file SHA-256  39a5a50729f9008e5ee80b3705081bd87baf1faa522985ee7f9f5bbc69584a3f
+Pins SHA-256       0384b94713df9c945c8ac27d9e9293ffc61ca4a81a93bfab25e275a3fceac3c7
+
+Each test used a fresh environment with the same hashed requirements and a Click wheel built offline with flit-core 3.12.0. Both Click revisions declare 8.2.0.dev0. File timestamps were normalized to 1730663802.
+The control changes only typer/rich_utils.py, taken from fastapi/typer@aa718c71d11f179bf608723a2462f9af1905085b.
+Original renderer SHA-256  b2fca04d34943acf782b7aff54d9e63233b518e5c655ad06a97e7d93673beda5
+Fixed renderer SHA-256     7037fdb2609151d0e60c9608a4c5833cbbf5dd9b30416bfad9d12e99940f4f5f
+The test module is byte-identical to the one from that Typer PR. The original runtime comes from 55f190efbe85ebd7dd5028f0198441696efa270c.
+
+Selected lines from the four local runs follow.
+
+Parent
+COMMITKIN_PACKAGE {"installed": "98a8b2a1fba83b3c370411bb04ae91058566f740e6ca1a2c6b57eda3fdcaabda", "artifact": "98a8b2a1fba83b3c370411bb04ae91058566f740e6ca1a2c6b57eda3fdcaabda", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+============================== 1 passed in 0.10s ===============================
+
+Change
+COMMITKIN_PACKAGE {"installed": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "artifact": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+>       assert result.output.count("Usage") == 1
+E       AssertionError: assert 2 == 1
+tests/test_tutorial/test_commands/test_index/test_tutorial003.py:24: AssertionError
+============================== 1 failed in 0.12s ===============================
+
+Repeated change
+COMMITKIN_PACKAGE {"installed": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "artifact": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+>       assert result.output.count("Usage") == 1
+E       AssertionError: assert 2 == 1
+tests/test_tutorial/test_commands/test_index/test_tutorial003.py:24: AssertionError
+============================== 1 failed in 0.13s ===============================
+
+Same candidate wheel with the Typer fix
+COMMITKIN_PACKAGE {"installed": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "artifact": "ad3bcd17a5bb56f4440e75cb295ffd24557694feb9c12c91900d4ca490b3389c", "dependencies": "076767578ecdbfa00f4a150ed844b352cf1c979dd8ed3643fa31c1e673439c4e"}
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+============================== 1 passed in 0.10s ===============================
