@@ -7,3 +7,5 @@ The Typer runtime, project configuration and tutorial come from [55f190ef](https
     python -m pytest tests/test_tutorial/test_commands/test_index/test_tutorial003.py::test_no_additional_output
 
 The requirements file reconstructs the selected test dependencies with hashes. Commitkin replaces the Click 8.1.8 pin with a wheel built from each revision of [Click #1489](https://github.com/pallets/click/pull/1489). The workflow pins the Linux x86-64 Python image and normalizes source timestamps before building the wheels. This repository is for testing and is unaffiliated with either upstream project.
+
+The demo omits the PDM build-system section so pytest imports the Typer source checkout directly. The pytest settings and the selected test are unchanged.
